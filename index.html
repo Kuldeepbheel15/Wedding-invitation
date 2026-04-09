@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Premium Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+body{
+  margin:0;
+  font-family:'Noto Serif Devanagari', serif;
+  background:url('1000579062.png') no-repeat center/cover;
+}
+.overlay{
+  background:linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85));
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.card{
+  max-width:900px;
+  width:100%;
+  background:rgba(15,15,35,0.95);
+  border-radius:30px;
+  padding:40px 25px;
+  border:3px solid gold;
+  box-shadow:0 25px 80px rgba(0,0,0,0.9);
+  text-align:center;
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg, transparent, rgba(255,215,0,0.15), transparent);
+  animation:shine 4s infinite;
+}
+@keyframes shine{
+  0%{transform:translateX(-100%);} 
+  100%{transform:translateX(100%);} 
+}
+.names{
+  font-family:'Great Vibes';
+  font-size:60px;
+  color:#ffd700;
+  margin:15px 0;
+  text-shadow:0 0 25px rgba(255,215,0,0.8);
+}
+.photos{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  margin:20px 0;
+}
+.photos img{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  border:5px solid gold;
+  object-fit:cover;
+  box-shadow:0 10px 30px rgba(0,0,0,0.7);
+}
+.gif-row{
+  display:flex;
+  justify-content:space-between;
+  margin-top:15px;
+}
+.gif-row img{
+  width:120px;
+}
+iframe{
+  width:100%;
+  height:320px;
+  border-radius:20px;
+  margin-top:20px;
+}
+.stage{
+  width:100%;
+  border-radius:20px;
+  margin-top:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+.date{font-size:24px; color:#ffe4b5;}
+.venue{font-size:20px;}
+.btn{
+  margin-top:20px;
+  padding:12px 30px;
+  background:linear-gradient(45deg, gold, orange);
+  border:none;
+  border-radius:30px;
+  font-weight:bold;
+  font-size:16px;
+  box-shadow:0 5px 20px rgba(255,215,0,0.5);
+}
+.footer{
+  margin-top:20px;
+  color:#ffd700;
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay" onclick="startAll()">
+<div class="card">
+
+<img src="1000578654.png" width="90">
+<h3>|| श्री गणेशाय नमः ||</h3>
+
+<p>आप सादर आमंत्रित हैं</p>
+
+<div class="names">Kuldeep ❤️ Usha Kumari</div>
+
+<p>के शुभ विवाह समारोह में</p>
+
+<div class="photos">
+  <img src="1000577151.jpg">
+  <img src="1000577154.jpg">
+</div>
+
+<!-- 🎉 GIFs (You can replace these) -->
+<div class="gif-row">
+  <img src="gif1.gif">
+  <img src="gif2.gif">
+</div>
+
+<div class="date">📅 30 अप्रैल 2026</div>
+<div class="venue">📍 Nalkheri (नलखेड़ी)</div>
+
+<!-- 🎬 Video -->
+<iframe src="https://www.youtube.com/embed/JnTI1aZQKVU?autoplay=1&mute=1&loop=1&playlist=JnTI1aZQKVU"></iframe>
+
+<!-- 🌸 Stage -->
+<img src="1000577675.jpg" class="stage">
+<p class="text">"विवाह दो आत्माओं का पवित्र मिलन है, कृपया पधारकर वर-वधु को आशीर्वाद दें"</p>
+
+<button class="btn" onclick="startAll()">🎉 Celebrate</button>
+
+<p class="footer">🌸 आपका हार्दिक स्वागत है 🌸</p>
+
+</div>
+</div>
+
+<script>
+function startAll(){
+  document.getElementById('music').play();
+  fire();
+}
+function fire(){
+  const end = Date.now()+4000;
+  (function frame(){
+    confetti({particleCount:8, angle:60, spread:80, origin:{x:0}});
+    confetti({particleCount:8, angle:120, spread:80, origin:{x:1}});
+    if(Date.now()<end) requestAnimationFrame(frame);
+  })();
+}
+window.onload=()=>{
+  document.getElementById('music').play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>
